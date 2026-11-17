@@ -8,7 +8,7 @@ vendor/
 
 # PHPUnit
 phpunit.xml
-.phpunit.result.cache
+.phpunit.cache
 
 # Tests
 tests/Fixtures/config/reference.php
