@@ -15,6 +15,8 @@ use League\OAuth2\Server\Grant\RefreshTokenGrant;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Reference;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final class ExtensionTest extends TestCase
 {
@@ -177,6 +179,35 @@ final class ExtensionTest extends TestCase
         }
 
         $this->assertSame($shouldRevokeRefreshTokens, $revokeRefreshTokens);
+    }
+
+    #[DataProvider('eventDispatcherAwareServicesProvider')]
+    public function testEventDispatcherIsWiredThroughItsContractsInterface(string $serviceId): void
+    {
+        $container = new ContainerBuilder();
+
+        $this->setupContainer($container);
+
+        $extension = new LeagueOAuth2ServerExtension();
+
+        $extension->load($this->getValidConfiguration(), $container);
+
+        $referencedServices = [];
+
+        foreach ($container->getDefinition($serviceId)->getArguments() as $argument) {
+            if ($argument instanceof Reference) {
+                $referencedServices[] = (string) $argument;
+            }
+        }
+
+        $this->assertContains(EventDispatcherInterface::class, $referencedServices);
+    }
+
+    public static function eventDispatcherAwareServicesProvider(): iterable
+    {
+        yield 'scope repository' => ['league.oauth2_server.repository.scope'];
+        yield 'user repository' => ['league.oauth2_server.repository.user'];
+        yield 'authorization controller' => ['league.oauth2_server.controller.authorization'];
     }
 
     public static function scopeProvider(): iterable
