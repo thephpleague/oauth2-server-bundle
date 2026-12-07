@@ -61,8 +61,6 @@ final class AuthorizationServerMetadataControllerTest extends TestCase
         yield 'another path' => ['https://example.com/auth', '/other', false];
         yield 'a percent-encoded path, which the router hands over decoded' => ['https://example.com/my%20tenant', '/my tenant', true];
         yield 'the encoded form is not what the router hands over' => ['https://example.com/my%20tenant', '/my%20tenant', false];
-        yield 'plain http on localhost' => ['http://localhost:8000', '', true];
-        yield 'plain http on an IPv6 loopback' => ['http://[::1]:8000', '', true];
     }
 
     #[DataProvider('invalidIssuerProvider')]
@@ -80,6 +78,7 @@ final class AuthorizationServerMetadataControllerTest extends TestCase
     {
         yield 'not a url' => ['example.com'];
         yield 'plain http' => ['http://example.com'];
+        yield 'plain http on localhost' => ['http://localhost:8000'];
         yield 'with a query' => ['https://example.com/auth?tenant=1'];
         yield 'with a fragment' => ['https://example.com/auth#top'];
         yield 'with credentials' => ['https://user@example.com'];

@@ -14,7 +14,7 @@ The endpoint is off by default. Enabling it takes two steps.
                 issuer: 'https://auth.example.com'
     ```
 
-    The issuer is an `https` URL without query or fragment. It may carry a path. For local development, `http` is accepted for `localhost`, `127.0.0.1` and `[::1]`.
+    The issuer is an `https` URL without query or fragment. It may carry a path.
 
     The issuer may be an environment variable, for example `'%env(OAUTH_ISSUER)%'`. It is checked when the endpoint is requested. An invalid issuer is a misconfiguration and answers with an error.
 

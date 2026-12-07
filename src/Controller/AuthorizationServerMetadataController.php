@@ -19,8 +19,6 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
  */
 final readonly class AuthorizationServerMetadataController
 {
-    private const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
-
     /**
      * @param string $issuer an https URL without query or fragment, validated here because it may be an environment variable
      * @param array<string, mixed> $metadata the static part of the document, derived from the bundle configuration
@@ -77,10 +75,10 @@ final readonly class AuthorizationServerMetadataController
         $isValid = \is_array($parts)
             && isset($parts['scheme'], $parts['host'])
             && !isset($parts['query']) && !isset($parts['fragment']) && !isset($parts['user']) && !isset($parts['pass'])
-            && ('https' === strtolower($parts['scheme']) || ('http' === strtolower($parts['scheme']) && \in_array(strtolower($parts['host']), self::LOOPBACK_HOSTS, true)));
+            && 'https' === strtolower($parts['scheme']);
 
         if (!$isValid) {
-            throw new \LogicException('The "issuer" of "league_oauth2_server.authorization_server.metadata" must be an https URL without query, fragment or credentials. Plain http is only accepted for localhost, 127.0.0.1 and [::1].');
+            throw new \LogicException('The "issuer" of "league_oauth2_server.authorization_server.metadata" must be an https URL without query, fragment or credentials.');
         }
 
         return $parts;
