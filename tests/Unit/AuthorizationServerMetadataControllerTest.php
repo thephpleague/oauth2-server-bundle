@@ -59,6 +59,8 @@ final class AuthorizationServerMetadataControllerTest extends TestCase
         yield 'a path the issuer does not have' => ['https://example.com', '/auth', false];
         yield 'no path for an issuer that has one' => ['https://example.com/auth', '', false];
         yield 'another path' => ['https://example.com/auth', '/other', false];
+        yield 'a percent-encoded path, which the router hands over decoded' => ['https://example.com/my%20tenant', '/my tenant', true];
+        yield 'the encoded form is not what the router hands over' => ['https://example.com/my%20tenant', '/my%20tenant', false];
         yield 'plain http on localhost' => ['http://localhost:8000', '', true];
         yield 'plain http on an IPv6 loopback' => ['http://[::1]:8000', '', true];
     }

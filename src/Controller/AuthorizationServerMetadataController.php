@@ -42,7 +42,8 @@ final readonly class AuthorizationServerMetadataController
     {
         $parts = $this->parseIssuer();
 
-        if (rtrim($parts['path'] ?? '', '/') !== $issuerPath) {
+        // The router passes the path decoded, the issuer may carry percent-encoding
+        if (rawurldecode(rtrim($parts['path'] ?? '', '/')) !== $issuerPath) {
             throw new NotFoundHttpException();
         }
 
