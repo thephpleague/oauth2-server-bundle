@@ -189,6 +189,7 @@ security:
 * [Using custom client credentials user](using-custom-client-credentials-user.md)
 * [Listening to League OAuth Server events](listening-to-league-events.md)
 * [Password Grant Handling](password-grant-handling.md)
+* [Authorization code grant handling](authorization-code-grant.md)
 * [Using custom persistence managers](using-custom-persistence-managers.md)
 * [Authorization server metadata](authorization-server-metadata.md)
 
