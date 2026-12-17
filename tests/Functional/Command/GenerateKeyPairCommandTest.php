@@ -5,15 +5,13 @@ declare(strict_types=1);
 namespace League\Bundle\OAuth2ServerBundle\Tests\Functional\Command;
 
 use League\Bundle\OAuth2ServerBundle\Command\GenerateKeyPairCommand;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
 class GenerateKeyPairCommandTest extends TestCase
 {
-    #[DataProvider('providePassphrase')]
-    public function testItGeneratesKeyPair(string $passphrase): void
+    public function testItGeneratesKeyPair(): void
     {
         $privateKeyFile = tempnam(sys_get_temp_dir(), 'private_');
         $publicKeyFile = tempnam(sys_get_temp_dir(), 'public_');
@@ -27,7 +25,7 @@ class GenerateKeyPairCommandTest extends TestCase
                 new Filesystem(),
                 $privateKeyFile,
                 $publicKeyFile,
-                $passphrase
+                'dummy'
             )
         );
 
@@ -43,32 +41,10 @@ class GenerateKeyPairCommandTest extends TestCase
         $this->assertStringContainsString('PUBLIC KEY', $publicKey);
 
         // Encryption / decryption test
-        /*$payload = 'Despite the constant negative press covfefe';
-        \openssl_public_encrypt($payload, $encryptedData, \openssl_pkey_get_public($publicKey));
-        \openssl_private_decrypt($encryptedData, $decryptedData, \openssl_pkey_get_private($privateKey, $passphrase));
-        $this->assertSame($payload, $decryptedData);*/
-    }
-
-    public static function providePassphrase(): \Iterator
-    {
-        yield ['RS256', null];
-        yield ['RS384', null];
-        yield ['RS512', null];
-        yield ['HS256', null];
-        yield ['HS384', null];
-        yield ['HS512', null];
-        yield ['ES256', null];
-        yield ['ES384', null];
-        yield ['ES512', null];
-        yield ['RS256', 'dummy'];
-        yield ['RS384', 'dummy'];
-        yield ['RS512', 'dummy'];
-        yield ['HS256', 'dummy'];
-        yield ['HS384', 'dummy'];
-        yield ['HS512', 'dummy'];
-        yield ['ES256', 'dummy'];
-        yield ['ES384', 'dummy'];
-        yield ['ES512', 'dummy'];
+        $payload = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
+        openssl_public_encrypt($payload, $encryptedData, openssl_pkey_get_public($publicKey));
+        openssl_private_decrypt($encryptedData, $decryptedData, openssl_pkey_get_private($privateKey, 'dummy'));
+        $this->assertSame($payload, $decryptedData);
     }
 
     public function testOverwriteAndSkipCannotBeCombined(): void
