@@ -28,13 +28,13 @@ final class OAuth2AuthenticatorTest extends TestCase
 {
     public function testAuthenticateThrowIfCannotValidateAuthenticatedRequest(): void
     {
-        $httpMessageFactory = $this->createMock(HttpMessageFactoryInterface::class);
+        $httpMessageFactory = $this->createStub(HttpMessageFactoryInterface::class);
         $httpMessageFactory
             ->method('createRequest')
             ->willReturn($this->createStub(ServerRequestInterface::class))
         ;
 
-        $resourceServer = $this->createMock(ResourceServer::class);
+        $resourceServer = $this->createStub(ResourceServer::class);
         $resourceServer
             ->method('validateAuthenticatedRequest')
             ->willThrowException(new OAuthServerException('foo', 0, 'bar'))
@@ -60,13 +60,13 @@ final class OAuth2AuthenticatorTest extends TestCase
             ->withAttribute('oauth_scopes', ['scope_one', 'scope_two'])
         ;
 
-        $httpMessageFactory = $this->createMock(HttpMessageFactoryInterface::class);
+        $httpMessageFactory = $this->createStub(HttpMessageFactoryInterface::class);
         $httpMessageFactory
             ->method('createRequest')
             ->willReturn($serverRequest)
         ;
 
-        $resourceServer = $this->createMock(ResourceServer::class);
+        $resourceServer = $this->createStub(ResourceServer::class);
         $resourceServer
             ->method('validateAuthenticatedRequest')
             ->willReturn($serverRequest)
@@ -105,13 +105,13 @@ final class OAuth2AuthenticatorTest extends TestCase
             ->withAttribute('oauth_client_id', 'clientId')
         ;
 
-        $httpMessageFactory = $this->createMock(HttpMessageFactoryInterface::class);
+        $httpMessageFactory = $this->createStub(HttpMessageFactoryInterface::class);
         $httpMessageFactory
             ->method('createRequest')
             ->willReturn($serverRequest)
         ;
 
-        $resourceServer = $this->createMock(ResourceServer::class);
+        $resourceServer = $this->createStub(ResourceServer::class);
         $resourceServer
             ->method('validateAuthenticatedRequest')
             ->willReturn($serverRequest)
@@ -146,13 +146,13 @@ final class OAuth2AuthenticatorTest extends TestCase
             ->withAttribute('oauth_client_id', 'clientId')
         ;
 
-        $httpMessageFactory = $this->createMock(HttpMessageFactoryInterface::class);
+        $httpMessageFactory = $this->createStub(HttpMessageFactoryInterface::class);
         $httpMessageFactory
             ->method('createRequest')
             ->willReturn($serverRequest)
         ;
 
-        $resourceServer = $this->createMock(ResourceServer::class);
+        $resourceServer = $this->createStub(ResourceServer::class);
         $resourceServer
             ->method('validateAuthenticatedRequest')
             ->willReturn($serverRequest)
@@ -185,10 +185,10 @@ final class OAuth2AuthenticatorTest extends TestCase
             ->withAttribute('oauth_client_id', 'clientId')
         ;
 
-        $httpMessageFactory = $this->createMock(HttpMessageFactoryInterface::class);
+        $httpMessageFactory = $this->createStub(HttpMessageFactoryInterface::class);
         $httpMessageFactory->method('createRequest')->willReturn($serverRequest);
 
-        $resourceServer = $this->createMock(ResourceServer::class);
+        $resourceServer = $this->createStub(ResourceServer::class);
         $resourceServer->method('validateAuthenticatedRequest')->willReturn($serverRequest);
 
         $userProvider = $this->createMock(TestUserProvider::class);
