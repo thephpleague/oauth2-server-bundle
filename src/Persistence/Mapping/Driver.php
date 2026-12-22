@@ -38,26 +38,32 @@ class Driver implements MappingDriver
 
         switch ($className) {
             case AbstractClient::class:
+                /** @var ORMClassMetadata<AbstractClient> $metadata */
                 $this->buildAbstractClientMetadata($metadata);
 
                 break;
             case AccessToken::class:
+                /** @var ORMClassMetadata<AccessToken> $metadata */
                 $this->buildAccessTokenMetadata($metadata);
 
                 break;
             case DeviceCode::class:
+                /** @var ORMClassMetadata<DeviceCode> $metadata */
                 $this->buildDeviceCodeMetadata($metadata);
 
                 break;
             case AuthorizationCode::class:
+                /** @var ORMClassMetadata<AuthorizationCode> $metadata */
                 $this->buildAuthorizationCodeMetadata($metadata);
 
                 break;
             case Client::class:
+                /** @var ORMClassMetadata<Client> $metadata */
                 $this->buildClientMetadata($metadata);
 
                 break;
             case RefreshToken::class:
+                /** @var ORMClassMetadata<RefreshToken> $metadata */
                 $this->buildRefreshTokenMetadata($metadata);
 
                 break;
@@ -119,7 +125,7 @@ class Driver implements MappingDriver
     }
 
     /**
-     * @param ORMClassMetadata<AccessToken> $metadata
+     * @param ORMClassMetadata<DeviceCode> $metadata
      */
     private function buildDeviceCodeMetadata(ORMClassMetadata $metadata): void
     {
